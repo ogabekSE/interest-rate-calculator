@@ -1,48 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Character Encoding -->
     <meta charset="UTF-8">
+    
+    <!-- Viewport for Responsive Design -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Interest Rate Calculator - Calculate compound interest, simple interest, and loan payments with our easy-to-use calculator tool.">
-    <title>Interest Rate Calculator - Fast & Accurate Financial Calculations</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Free online Interest Rate Calculator - Calculate compound interest, simple interest, and loan payments instantly. Easy-to-use financial calculator tool for investments, savings, and loans.">
+    <meta name="keywords" content="interest rate calculator, compound interest calculator, simple interest, loan calculator, financial calculator, investment calculator">
+    <meta name="author" content="ogabekSE">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    
+    <!-- Open Graph Meta Tags for Social Sharing -->
+    <meta property="og:title" content="Interest Rate Calculator - Free Online Financial Calculator">
+    <meta property="og:description" content="Calculate compound interest, simple interest, and loan payments with our powerful and free online interest rate calculator. Perfect for investors and financial planning.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/ogabekSE/interest-rate-calculator">
+    <meta property="og:image" content="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%234CAF50'>%</text></svg>">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Interest Rate Calculator - Free Online Financial Calculator">
+    <meta name="twitter:description" content="Calculate compound interest, simple interest, and loan payments instantly with our free calculator.">
+    
+    <!-- Page Title - Optimized for SEO -->
+    <title>Interest Rate Calculator - Free Compound & Simple Interest Calculator Online</title>
+    
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%234CAF50'>%</text></svg>">
+    <link rel="shortcut icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%234CAF50'>%</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%234CAF50'>%</text></svg>">
+    
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="./styles.css">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://github.com/ogabekSE/interest-rate-calculator">
+    
+    <!-- Theme Color for Mobile Browsers -->
+    <meta name="theme-color" content="#667eea">
 </head>
 <body>
     <div class="container">
+        <!-- Main Heading - Important for SEO -->
         <h1>Interest Rate Calculator</h1>
+        
+        <!-- Subheading for Better User Understanding -->
+        <p class="subtitle">Calculate compound interest, simple interest, and investment returns instantly</p>
         
         <div class="calculator">
             <div class="input-group">
                 <label for="principal">Principal Amount ($):</label>
-                <input type="number" id="principal" placeholder="Enter principal amount" value="1000">
+                <input type="number" id="principal" placeholder="Enter principal amount" value="1000" min="0" step="0.01" required>
             </div>
 
             <div class="input-group">
                 <label for="rate">Annual Interest Rate (%):</label>
-                <input type="number" id="rate" placeholder="Enter interest rate" value="5" step="0.01">
+                <input type="number" id="rate" placeholder="Enter interest rate" value="5" min="0" step="0.01" required>
             </div>
 
             <div class="input-group">
                 <label for="time">Time Period (Years):</label>
-                <input type="number" id="time" placeholder="Enter time period" value="1" step="0.1">
+                <input type="number" id="time" placeholder="Enter time period" value="1" min="0" step="0.1" required>
             </div>
 
             <div class="input-group">
                 <label for="compoundFrequency">Compound Frequency:</label>
-                <select id="compoundFrequency">
+                <select id="compoundFrequency" required>
                     <option value="1">Annually</option>
                     <option value="2">Semi-annually</option>
                     <option value="4">Quarterly</option>
-                    <option value="12">Monthly</option>
+                    <option value="12" selected>Monthly</option>
                     <option value="365">Daily</option>
                 </select>
             </div>
 
-            <button id="calculateBtn" class="btn-calculate">Calculate</button>
+            <button id="calculateBtn" class="btn-calculate" aria-label="Calculate Interest">Calculate Interest</button>
 
-            <div id="results" class="results hidden">
-                <h2>Results</h2>
+            <div id="results" class="results hidden" role="region" aria-live="polite" aria-label="calculation results">
+                <h2>Calculation Results</h2>
                 <div class="result-item">
                     <span>Simple Interest:</span>
                     <span id="simpleInterestResult" class="result-value">$0.00</span>
@@ -61,8 +100,22 @@
                 </div>
             </div>
         </div>
+
+        <!-- SEO Content Section -->
+        <section class="info-section">
+            <h2>How to Use the Interest Rate Calculator</h2>
+            <p>Our free online interest rate calculator helps you calculate:</p>
+            <ul>
+                <li><strong>Compound Interest:</strong> Interest calculated on both principal and accumulated interest</li>
+                <li><strong>Simple Interest:</strong> Interest calculated only on the principal amount</li>
+                <li><strong>Investment Returns:</strong> Total returns on your investments over time</li>
+                <li><strong>Loan Payments:</strong> Calculate interest on personal or business loans</li>
+            </ul>
+            <p>Simply enter your principal amount, interest rate, time period, and compounding frequency to get instant results.</p>
+        </section>
     </div>
 
-    <script src="./dist/main.js"></script>
+    <!-- Main Application Script -->
+    <script src="./dist/main.js" defer></script>
 </body>
 </html>
