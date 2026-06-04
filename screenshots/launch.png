@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200">
+  <rect width="100%" height="100%" fill="#f7f9fc" />
+  <text x="20" y="40" fill="#0b2545" font-size="28">https://example.com — StayHealthy — Connect with doctors</text>
+  <text x="20" y="80" fill="#333">Navigation: Home | Appointments | Sign Up | Login</text>
+</svg>
